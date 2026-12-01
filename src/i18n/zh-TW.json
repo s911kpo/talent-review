@@ -37,14 +37,18 @@
     "p2Title": "接班與留才一眼看清",
     "p2Body": "自動整理風險、接班缺口與該先談的人。",
     "p3Title": "只看得到該看的",
-    "p3Body": "每位 Supervisor 只看到自己的團隊，權限由資料庫把關。"
+    "p3Body": "每位 Supervisor 只看到自己的團隊，權限由資料庫把關。",
+    "rememberId": "在這台電腦記住工號",
+    "rememberHint": "只記住工號，不記住 PIN。共用電腦請取消勾選。"
   },
   "hrLogin": {
     "title": "HR 登入",
     "subtitle": "請使用 HR 帳號的 Email 與密碼。",
     "email": "Email",
     "password": "密碼",
-    "invalid": "Email 或密碼不正確"
+    "invalid": "Email 或密碼不正確",
+    "rememberEmail": "在這台電腦記住 Email",
+    "rememberHint": "只記住 Email，不記住密碼。"
   },
   "team": {
     "title": "我的團隊",

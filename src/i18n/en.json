@@ -37,14 +37,18 @@
     "p2Title": "Succession and retention at a glance",
     "p2Body": "Risks, succession gaps and who to talk to first, organized for you.",
     "p3Title": "See only what you should",
-    "p3Body": "Each Supervisor sees only their own team, enforced by the database."
+    "p3Body": "Each Supervisor sees only their own team, enforced by the database.",
+    "rememberId": "Remember my employee ID on this computer",
+    "rememberHint": "Only the ID is saved, never the PIN. Untick on a shared computer."
   },
   "hrLogin": {
     "title": "HR sign-in",
     "subtitle": "Use your HR account email and password.",
     "email": "Email",
     "password": "Password",
-    "invalid": "Email or password is incorrect"
+    "invalid": "Email or password is incorrect",
+    "rememberEmail": "Remember my email on this computer",
+    "rememberHint": "Only the email is saved, never the password."
   },
   "team": {
     "title": "My team",
