@@ -49,7 +49,7 @@ async function writeNamelist(path: string) {
 
 async function loginHr(page: Page, email: string, password: string) {
   await page.goto('/hr/login');
-  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('密碼').fill(password);
   await page.getByRole('button', { name: '登入', exact: true }).click();
   await expect(page).toHaveURL(/\/hr$/, { timeout: 30_000 });
@@ -130,7 +130,7 @@ test('4. HR creates supervisor PINs and downloads the list once', async ({ page 
 test('5. HR adds a second HR account (with an employee ID) and its password works', async ({ page, browser }) => {
   await loginHr(page, HR1.email, hr1Password);
   await goNav(page, '帳號與 PIN');
-  await page.getByLabel('Email').fill(HR2.email);
+  await page.getByLabel('Email', { exact: true }).fill(HR2.email);
   await page.getByLabel('顯示名稱').fill(HR2.name);
   await page.getByLabel('工號（本人也在名單內時必填）').fill(HR2.employeeId);
   await page.getByRole('button', { name: '建立 HR 帳號' }).click();
@@ -145,7 +145,7 @@ test('5. HR adds a second HR account (with an employee ID) and its password work
 
 test('6. a supervisor signs in with the downloaded PIN, picks a key talent, and the answer is saved', async ({ page }) => {
   await page.goto('/login');
-  await page.getByLabel('工號').fill('900502');
+  await page.getByLabel('工號', { exact: true }).fill('900502');
   await page.getByLabel('PIN').fill(pins.get(900502)!);
   await page.getByRole('button', { name: '登入', exact: true }).click();
   await expect(page).toHaveURL(/\/team$/, { timeout: 30_000 });
@@ -164,7 +164,7 @@ test('6. a supervisor signs in with the downloaded PIN, picks a key talent, and 
 
 test('7. a wrong PIN is refused and HR sees the supervisor\'s progress', async ({ page }) => {
   await page.goto('/login');
-  await page.getByLabel('工號').fill('900503');
+  await page.getByLabel('工號', { exact: true }).fill('900503');
   await page.getByLabel('PIN').fill('WRONG123');
   await page.getByRole('button', { name: '登入', exact: true }).click();
   await expect(page.getByRole('alert')).toBeVisible({ timeout: 30_000 });

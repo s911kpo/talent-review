@@ -48,7 +48,7 @@ test.afterAll(async () => {
 
 async function login(page: Page) {
   await page.goto('/login');
-  await page.getByLabel('工號').fill(String(MGR));
+  await page.getByLabel('工號', { exact: true }).fill(String(MGR));
   await page.getByLabel('PIN').fill(PIN);
   await page.getByRole('button', { name: '登入', exact: true }).click();
   await expect(page).toHaveURL(/\/team$/);
@@ -74,7 +74,7 @@ const noTechnicalText = async (page: Page) => {
 test('login service down shows a plain retry message', async ({ page }) => {
   await page.route('**/functions/v1/auth-pin', (r) => r.fulfill({ status: 500, body: '{"error":"boom"}' }));
   await page.goto('/login');
-  await page.getByLabel('工號').fill(String(MGR));
+  await page.getByLabel('工號', { exact: true }).fill(String(MGR));
   await page.getByLabel('PIN').fill(PIN);
   await page.getByRole('button', { name: '登入', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('目前無法登入');

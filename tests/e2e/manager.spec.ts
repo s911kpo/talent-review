@@ -3,7 +3,7 @@ import { goNav } from './nav';
 
 async function login(page: Page) {
   await page.goto('/login');
-  await page.getByLabel('工號').fill('900002');
+  await page.getByLabel('工號', { exact: true }).fill('900002');
   await page.getByLabel('PIN').fill('ABCD2345');
   await page.getByRole('button', { name: '登入', exact: true }).click();
   await expect(page).toHaveURL(/\/team$/);
@@ -123,7 +123,7 @@ test('full cycle: submit, HR returns, manager fixes, HR confirms, locks and expo
   const switchToHr = async () => {
     await page.getByRole('button', { name: '登出' }).click();
     await page.goto('/hr/login');
-    await page.getByLabel('Email').fill('demo-hr@talentreview.local');
+    await page.getByLabel('Email', { exact: true }).fill('demo-hr@talentreview.local');
     await page.getByLabel('密碼').fill('demo-password');
     await page.getByRole('button', { name: '登入', exact: true }).click();
     await expect(page).toHaveURL(/\/hr$/);
@@ -229,7 +229,8 @@ test('choosing nobody requires a reason', async ({ page }) => {
   await login(page);
   await page.getByRole('button', { name: '略過' }).click();
   await page.getByRole('link', { name: '開始選出關鍵人才' }).click();
-  await page.getByRole('button', { name: '儲存並開始填寫' }).click();
+  // With nobody ticked the button names the no-key route (12/10).
+  await page.getByRole('button', { name: '沒有關鍵人才，說明原因' }).click();
   const confirm = page.getByRole('button', { name: '儲存原因並繼續' });
   await expect(confirm).toBeDisabled();
   await page.getByLabel('原因', { exact: true }).fill('團隊都是新人');

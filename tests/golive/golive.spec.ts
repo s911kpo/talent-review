@@ -81,7 +81,7 @@ test.afterAll(async () => {
 /* ------------------------------------------------------------------ helpers */
 async function loginManager(page: Page) {
   await page.goto('/login');
-  await page.getByLabel('工號').fill(String(MGR));
+  await page.getByLabel('工號', { exact: true }).fill(String(MGR));
   await page.getByLabel('PIN').fill(PIN);
   await page.getByRole('button', { name: '登入', exact: true }).click();
   await expect(page).toHaveURL(/\/team$/, { timeout: 30_000 });
@@ -92,7 +92,7 @@ async function loginManager(page: Page) {
 
 async function loginHr(page: Page) {
   await page.goto('/hr/login');
-  await page.getByLabel('Email').fill(accounts.hr.email);
+  await page.getByLabel('Email', { exact: true }).fill(accounts.hr.email);
   await page.getByLabel('密碼').fill(accounts.hr.password);
   await page.getByRole('button', { name: '登入', exact: true }).click();
   await expect(page).toHaveURL(/\/hr$/, { timeout: 30_000 });
