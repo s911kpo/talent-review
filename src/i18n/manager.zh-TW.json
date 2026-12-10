@@ -36,7 +36,9 @@
     "timeHint": "每位關鍵人才約 15 分鐘以內，可以分次填寫。",
     "help": "說明",
     "mobileBanner": "建議使用電腦填寫，手機適合查看與小修改",
-    "dismiss": "關閉提示"
+    "dismiss": "關閉提示",
+    "noKeyHint": "團隊中沒有關鍵人才？按「開始選出關鍵人才」，不勾選任何人並說明原因，就可以提交。",
+    "noKeySaved": "你已說明本次沒有關鍵人才的原因，按「檢查並提交」即可完成。"
   },
   "kt": {
     "counter": "已選 {{n}} / {{total}} 位",
@@ -54,7 +56,8 @@
     "noneTitle": "目前沒有選出任何關鍵人才",
     "noneBody": "可以繼續，請簡短說明原因，例如團隊都是新人。",
     "noneReason": "原因",
-    "noneConfirm": "儲存原因並繼續"
+    "noneConfirm": "儲存原因並繼續",
+    "continueNone": "沒有關鍵人才，說明原因"
   },
   "wizard": {
     "stepOf": "第 {{n}} / {{total}} 題",

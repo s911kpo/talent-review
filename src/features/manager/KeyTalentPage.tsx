@@ -166,7 +166,7 @@ export function KeyTalentPage() {
             })}
           </ul>
 
-          <button type="button" className="btn-primary mt-5" disabled={invalid} onClick={proceed}>{t('kt.continue')}</button>
+          <button type="button" className="btn-primary mt-5" disabled={invalid} onClick={proceed}>{selectedIds.length === 0 ? t('kt.continueNone') : t('kt.continue')}</button>
         </section>
         {guideOpen && q && <GuidePanel question={q} onClose={() => setGuideOpen(false)} />}
       </div>

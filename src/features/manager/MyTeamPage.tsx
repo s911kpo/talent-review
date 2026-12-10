@@ -74,9 +74,12 @@ export function MyTeamPage() {
   const anyReturned = keyTalent.some((r) => r.status === 'returned');
   const days = cycle.due_at ? Math.ceil((new Date(cycle.due_at).getTime() - Date.now()) / 86400000) : null;
   const editing = teamState.status === 'draft' || teamState.status === 'returned';
+  // A supervisor may decide no one is key talent; once the reason is saved the next step is submitting.
+  const noKeySaved = keyTalent.length === 0 && (teamState.hr_comment ?? '').startsWith('[NO_KEY_TALENT]');
 
   let action: { label: string; to: string };
   if (!editing) action = { label: t('home.viewSubmitted'), to: '/team/submitted' };
+  else if (noKeySaved) action = { label: t('home.check'), to: '/team/check' };
   else if (keyTalent.length === 0) action = { label: t('home.startSelect'), to: '/team/select' };
   else if (firstOpen) action = { label: t('home.continue', { name: memberName(firstOpen.employee_id) }), to: `/team/review/${firstOpen.employee_id}` };
   else action = { label: t('home.check'), to: '/team/check' };
@@ -113,6 +116,9 @@ export function MyTeamPage() {
             </p>
           )}
           {editing && <p className="mt-1 text-sm text-muted">{t('home.timeHint')}</p>}
+          {editing && keyTalent.length === 0 && (
+            <p className="mt-1 text-sm text-muted">{noKeySaved ? t('home.noKeySaved') : t('home.noKeyHint')}</p>
+          )}
           <div className="mt-3 flex flex-wrap gap-2">
             <Link to={action.to} className="btn-primary">{action.label}</Link>
             {editing && keyTalent.length > 0 && <Link to="/team/select" className="btn-secondary">{t('home.editSelect')}</Link>}

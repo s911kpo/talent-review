@@ -36,7 +36,9 @@
     "timeHint": "About 15 minutes or less per key talent. You can fill it in over several sittings.",
     "help": "Help",
     "mobileBanner": "Desktop recommended; mobile is best for viewing and quick edits",
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "noKeyHint": "No key talent in your team? Select Start selecting key talent, leave everyone unticked and give a reason. You can then submit.",
+    "noKeySaved": "You have given a reason for selecting no key talent. Select Review and submit to finish."
   },
   "kt": {
     "counter": "{{n}} of {{total}} selected",
@@ -54,7 +56,8 @@
     "noneTitle": "No key talent selected",
     "noneBody": "You can continue. Please say briefly why, for example the whole team is new.",
     "noneReason": "Reason",
-    "noneConfirm": "Save reason and continue"
+    "noneConfirm": "Save reason and continue",
+    "continueNone": "No key talent, give a reason"
   },
   "wizard": {
     "stepOf": "Question {{n}} of {{total}}",
