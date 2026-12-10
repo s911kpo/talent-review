@@ -217,7 +217,7 @@
     "showLess": "收合",
     "calTitle": "校準討論",
     "calSubtitle": "已提交的 {{count}} 個團隊中，與 HRBP 討論的進度。討論為選擇性，不影響確認與鎖定。",
-    "calNudge": "{{count}} 個團隊還沒預約討論，建議本週內排定。",
+    "calNudge": "{{count}} 個團隊尚未預約討論（選擇性，可依需要安排）。",
     "calNext": "接下來的討論",
     "calNone": "目前沒有已預約的討論。",
     "calKey": "{{count}} 位關鍵人才",

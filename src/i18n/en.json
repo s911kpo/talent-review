@@ -217,7 +217,7 @@
     "showLess": "Show fewer",
     "calTitle": "Calibration discussions",
     "calSubtitle": "HRBP discussion progress for {{count}} submitted teams. The discussion is optional and does not block confirming or locking.",
-    "calNudge": "{{count}} teams have not booked a discussion yet. Book them this week.",
+    "calNudge": "{{count}} teams have not booked a discussion (optional; arrange as needed).",
     "calNext": "Coming up",
     "calNone": "No discussions booked yet.",
     "calKey": "{{count}} key talent",
