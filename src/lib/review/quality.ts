@@ -111,6 +111,8 @@ export function discussionPoints(reviews: Review[]): DiscussionPoint[] {
   if (gap > 0) points.push({ key: 'gap_critical', count: gap });
   if (risk > 0) points.push({ key: 'high_risk', count: risk });
   if (talk > 0) points.push({ key: 'not_discussed', count: talk });
-  if (points.length < 3) points.push({ key: 'plans_ready', count: reviews.reduce((n, r) => n + r.dev_plan.length, 0) });
+  const plans = reviews.reduce((n, r) => n + r.dev_plan.length, 0);
+  // A zero count ("0 development plans") is not a discussion point.
+  if (points.length < 3 && plans > 0) points.push({ key: 'plans_ready', count: plans });
   return points.slice(0, 3);
 }

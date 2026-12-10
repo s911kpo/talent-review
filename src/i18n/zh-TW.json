@@ -216,7 +216,7 @@
     "showAll": "顯示全部 {{count}} 個團隊",
     "showLess": "收合",
     "calTitle": "校準討論",
-    "calSubtitle": "已提交的 {{count}} 個團隊，需要與 HRBP、上一級 Supervisor 完成討論後才能鎖定。",
+    "calSubtitle": "已提交的 {{count}} 個團隊中，與 HRBP 討論的進度。討論為選擇性，不影響確認與鎖定。",
     "calNudge": "{{count}} 個團隊還沒預約討論，建議本週內排定。",
     "calNext": "接下來的討論",
     "calNone": "目前沒有已預約的討論。",

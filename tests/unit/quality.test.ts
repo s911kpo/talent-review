@@ -108,4 +108,8 @@ describe('discussion points', () => {
     ]);
     expect(points.map((p) => p.key)).toEqual(['gap_critical', 'high_risk', 'not_discussed']);
   });
+
+  it('has nothing to suggest when no one is key talent', () => {
+    expect(discussionPoints([])).toEqual([]);
+  });
 });

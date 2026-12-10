@@ -225,13 +225,13 @@
 - EN: Record what the employee has told you. If you have not discussed it, tick "Not yet discussed."
 
 **燈泡**
-- 中：這題記錄的是「員工的期望」，不是你對他的期待。如果你不確定，代表需要一場職涯對話。建議在 11/30 前找 15 分鐘問三個問題：
+- 中：這題記錄的是「員工的期望」，不是你對他的期待。如果你不確定，代表需要一場職涯對話。建議找 15 分鐘問三個問題：
   1. 未來 2–3 年你希望自己在做什麼？
   2. 你最想累積哪種經驗？
   3. 有沒有什麼會讓你考慮離開？
 
   勾選「尚未與本人討論」不會扣分，HR 會統計這個缺口來規劃支援。
-- EN: This captures the employee's own aspirations, not your expectations of them. If you are unsure, that signals a career conversation is needed. Before 11/30, take 15 minutes and ask:
+- EN: This captures the employee's own aspirations, not your expectations of them. If you are unsure, that signals a career conversation is needed. Take 15 minutes and ask:
   1. What do you want to be doing in 2–3 years?
   2. What experience do you most want to build?
   3. Is there anything that would make you consider leaving?
@@ -504,25 +504,25 @@
 
 ---
 
-## SUBMIT_HRBP — 提交後：與 HRBP 討論 / After Submission: Discuss with HRBP
+## SUBMIT_HRBP — 提交後（選擇性）：與 HRBP 討論 / After Submission (Optional): Discuss with HRBP
 
 **標題**
-- 中：下一步：與 HRBP 討論並定稿
-- EN: Next: Review and finalize with your HRBP
+- 中：下一步（選擇性）：與 HRBP 討論
+- EN: Optional next step: talk it through with your HRBP
 
 **內文**
-- 中：提交不是結束。請在 11/30 前與 HRBP 約 30–45 分鐘，一起確認三件事：
+- 中：提交已完成，HR 會確認內容。如果您希望進一步討論，可以與 HRBP 約 30–45 分鐘，一起確認三件事：
   1. 優先行動：哪些關鍵人才需要先處理留任或發展？
   2. 接班缺口：哪些關鍵職位沒有已就緒的接班人？要內部培養還是外部招募？
   3. 發展計畫：計畫是否具體可行？需要哪些資源？
 
-  系統已經依你的資料整理好討論重點與團隊摘要，可以列印帶到會議上。
-- EN: Submission is not the end. Before 11/30, book 30–45 minutes with your HRBP to align on three things:
+  這一步不是必要流程。系統已經依你的資料整理好討論重點與團隊摘要，需要時可以列印帶到會議上。
+- EN: Your submission is complete and HR will review it. If you would like to go further, you can book 30–45 minutes with your HRBP to align on three things:
   1. Priority actions: which key talents need retention or development action first?
   2. Succession gaps: which critical roles lack a ready successor, and should you build internally or hire externally?
   3. Development plans: are they specific and feasible, and what resources are needed?
 
-  The system has prepared discussion points and a team summary from your data, which you can print and bring.
+  This step is optional. The system has prepared discussion points and a team summary from your data, which you can print and bring if you meet.
 
 ---
 

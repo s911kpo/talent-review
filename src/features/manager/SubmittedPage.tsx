@@ -52,6 +52,8 @@ export function SubmittedPage() {
     .flatMap((r) => r.dev_plan.map((p) => ({ ...p, employee_id: r.employee_id })))
     .sort((a, b) => (a.target_date ?? '').localeCompare(b.target_date ?? ''));
   const points = discussionPoints(reviews);
+  // A team that selected no key talent has nothing to discuss; the HRBP step is optional for everyone.
+  const noKey = reviews.length === 0;
 
   return (
     <AppShell>
@@ -64,13 +66,21 @@ export function SubmittedPage() {
           </button>
         </div>
 
-        <section className="card mt-4 border-brand/30 p-4">
+        {noKey ? (
+          <section className="card mt-4 p-4">
+            <p className="text-sm">{t('sub.noKeyDone')}</p>
+          </section>
+        ) : <section className="card mt-4 border-brand/30 p-4">
           <h2 className="font-semibold">{pick(guide?.title_zh, guide?.title_en)}</h2>
           <div className="mt-2"><Markdown text={pick(guide?.guide_zh, guide?.guide_en)} /></div>
-          <h3 className="mt-3 text-sm font-medium">{t('sub.focusTitle')}</h3>
-          <ul className="mt-1 list-disc pl-5 text-sm">
-            {points.map((p) => <li key={p.key}>{t(`sub.focus.${p.key}`, { count: p.count })}</li>)}
-          </ul>
+          {points.length > 0 && (
+            <>
+              <h3 className="mt-3 text-sm font-medium">{t('sub.focusTitle')}</h3>
+              <ul className="mt-1 list-disc pl-5 text-sm">
+                {points.map((p) => <li key={p.key}>{t(`sub.focus.${p.key}`, { count: p.count })}</li>)}
+              </ul>
+            </>
+          )}
 
           {teamState.discussion_status !== 'not_scheduled' && teamState.discussion_date
             ? <p className="mt-3 flex items-center gap-1 text-sm text-ok-fg"><CalendarCheck className="h-4 w-4" aria-hidden="true" />{t('sub.bookedOn', { date: teamState.discussion_date })}</p>
@@ -83,7 +93,7 @@ export function SubmittedPage() {
                 <button type="button" className="btn-primary" disabled={!date} onClick={() => void act(() => setDiscussionDate(cycle.id, date))}>{t('sub.booked')}</button>
               </div>
             )}
-        </section>
+        </section>}
 
         <section className="card mt-4 p-4">
           {teamState.reopen_requested_at
@@ -106,7 +116,9 @@ export function SubmittedPage() {
       <section className="card mt-4 p-4">
         <h2 className="text-lg font-semibold">{t('sub.summaryTitle')}</h2>
         <h3 className="mt-3 text-sm font-medium">{t('sub.keyTalent')}</h3>
-        <ul className="mt-1 text-sm">{reviews.map((r) => <li key={r.id}>{memberName(r.employee_id)}</li>)}</ul>
+        {noKey
+          ? <p className="text-sm text-muted">{t('sub.noKeyList')}</p>
+          : <ul className="mt-1 text-sm">{reviews.map((r) => <li key={r.id}>{memberName(r.employee_id)}</li>)}</ul>}
 
         <h3 className="mt-4 text-sm font-medium">{t('sub.risk')}</h3>
         {risky.length === 0 ? <p className="text-sm text-muted">{t('sub.noRisk')}</p> : (
